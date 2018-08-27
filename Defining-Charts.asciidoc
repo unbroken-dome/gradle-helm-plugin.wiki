@@ -58,3 +58,16 @@ The `main` chart will not be instantiated if you define any other charts; howeve
 helm.charts.main.chartVersion = '1.0.0'
 ----
 
+== Using Charts in a Multi-Project Build
+
+Of course, instead of defining multiple charts in one Gradle project, you can also have a multi-project build where each subproject defines a single `main` chart. That way, you can take advantage of the `main` chart convention in every project.
+
+However, note that the default values defined in the `helm` block are not automatically inherited by subprojects. If you want to define your Helm CLI options in one central place, you can add a `subprojects` clause in the root project:
+
+[source,groovy]
+----
+subprojects {
+    helm.home = "${rootProject.buildDir}/helm/home
+}
+---- 
+
