@@ -1,5 +1,3 @@
-= Defining Charts
-
 With the `org.unbroken-dome.helm` plugin you can configure your Helm chart using a declarative DSL, and the corresponding Gradle tasks will be added automatically.
 
 .build.gradle
