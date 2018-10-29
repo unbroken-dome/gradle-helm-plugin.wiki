@@ -1,4 +1,4 @@
-The _gradle-helm-plugin_ library actually consists of three different plugins, with different use cases for each:
+The _gradle-helm-plugin_ library actually consists of four different plugins, with different use cases for each:
 
 == `org.unbroken-dome.helm-commands` plugin
 
@@ -41,3 +41,8 @@ This is the main plugin of the suite. It enables a variety of extra DSL blocks i
 == `org.unbroken-dome.helm-publish` plugin
 
 Use this plugin _in addition to_ the `org.unbroken-dome.helm` plugin if you want to publish your charts to a remote repository like ChartMuseum. It enables the `helm.publishing` DSL block and adds publishing tasks for each chart.
+
+
+== `org.unbroken-dome.helm-releases` plugin
+
+Use this plugin to manage releases (install/update/delete) on a remote Kubernetes cluster. You can declare your releases using Gradle DSL, referencing either Helm charts built using the other projects, or existing charts from a Helm repository.
